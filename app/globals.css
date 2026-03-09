@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #f5d78e;
+  --dark: #0d0d1a;
+  --dark-2: #12122299;
+  --dark-card: #161628;
+  --text: #e8e0d0;
+  --text-muted: #555;
+  --red: #e63946;
+  --green: #06d6a0;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'DM Mono', 'Courier New', monospace;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, #1a1a3e 0%, transparent 60%),
+    repeating-linear-gradient(
+      45deg,
+      #ffffff04 0px,
+      #ffffff04 1px,
+      transparent 1px,
+      transparent 8px
+    );
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #c9a84c44;
+  border-radius: 2px;
+}

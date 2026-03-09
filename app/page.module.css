@@ -1,0 +1,173 @@
+.main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 60px;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.headerEyebrow {
+  color: #c9a84c;
+  font-size: 11px;
+  letter-spacing: 8px;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #c9a84c, #f5d78e, #c9a84c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.headerSub {
+  color: #c9a84c55;
+  font-size: 11px;
+  letter-spacing: 6px;
+  margin-top: 6px;
+}
+
+/* ── Content ── */
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* ── Wheel Column ── */
+.wheelCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.wheelWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Right-side pointer triangle */
+.pointer {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 0;
+  height: 0;
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+  border-right: 40px solid #c9a84c;
+  filter: drop-shadow(0 0 8px #c9a84c88);
+}
+
+/* ── Spin Button ── */
+.spinBtn {
+  padding: 14px 60px;
+  font-size: 16px;
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #c9a84c, #f5d78e);
+  color: #0d0d1a;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0 30px #c9a84c44;
+}
+
+.spinBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 40px #c9a84c66;
+}
+
+.spinBtn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.spinBtnDisabled {
+  background: #2a2a3e !important;
+  color: #555 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* ── Result ── */
+.result {
+  background: linear-gradient(135deg, #1a1a2e, #0d0d1a);
+  border: 1px solid #c9a84c;
+  border-radius: 4px;
+  padding: 20px 48px;
+  text-align: center;
+  animation: fadeUp 0.4s ease forwards;
+  box-shadow: 0 0 40px #c9a84c33;
+}
+
+.resultLabel {
+  color: #c9a84c;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 8px;
+}
+
+.resultValue {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 700;
+  color: #f5d78e;
+}
+
+.hint {
+  color: #555;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .content {
+    gap: 32px;
+  }
+
+  .pointer {
+    right: -18px;
+    border-top-width: 14px;
+    border-bottom-width: 14px;
+    border-right-width: 30px;
+  }
+}
